@@ -1,10 +1,12 @@
 # Prosekeep
 
-**A full editorial system for teams that write with AI agents.** Prosekeep carries an author's editorial decisions, content standards, evidence requirements, and publishing workflow across repositories and agent tools. Built from the editorial system Vloora developed while building and publishing its own software and research.
+**Prosekeep helps editors apply the same writing rules across projects and check what changed in a rewrite.**
 
-Prosekeep combines a portable Agent Skill, source-linked editorial standards, configurable house style, deterministic checks, a review protocol, an npm CLI, and a local MCP server. It helps an agent review prose without turning an author's argument into generic AI writing.
+Suppose you ask an AI agent to shorten an article. The new draft drops the link to a study and changes 15% to 50%. Prosekeep can flag both changes and show you which numbers and links appeared or disappeared. You check the study to see which figure is right.
 
-Read the [0.3.0 release notes](CHANGELOG.md) for the expanded editorial suite.
+You can also give agents your house style, check drafts for common writing problems and flag repeated paragraphs across files. Prosekeep grew out of the editorial process at Vloora.
+
+Read the [release notes](CHANGELOG.md) or [compare two drafts](#cli-commands).
 
 ## Install
 
