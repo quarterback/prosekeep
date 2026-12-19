@@ -21,7 +21,7 @@ const toolSpecs = [
     inputSchema: {type: 'object', properties: {
       text: {type:'string', description:'The prose to check (up to 1 MB)'},
       filename: {type:'string', description:'For line and Markdown handling; defaults to draft.md'},
-      profile: {type:'string', enum:['default','vloora','public-service'], description:'Optional preset; local project profile is used when omitted'}
+      profile: {type:'string', enum:['default','vloora','public-service','slop'], description:'Optional preset; local project profile is used when omitted'}
     }, required:['text'], additionalProperties:false}
   },
   {
@@ -29,7 +29,7 @@ const toolSpecs = [
     description:'Check an existing Markdown/HTML/plaintext source file inside the current project. Read-only, no network access.',
     inputSchema: {type:'object', properties: {
       path:{type:'string',description:'Path relative to project directory'},
-      profile:{type:'string',enum:['default','vloora','public-service']}
+      profile:{type:'string',enum:['default','vloora','public-service','slop']}
     },required:['path'],additionalProperties:false}
   },
   {
@@ -40,7 +40,7 @@ const toolSpecs = [
   {
     name:'review_document',
     description:'Return a deterministic editorial preflight, heading outline, and explicit semantic-review tasks. Does not independently fact-check or rewrite.',
-    inputSchema:{type:'object',properties:{text:{type:'string'},filename:{type:'string'},profile:{type:'string',enum:['default','vloora','public-service']}},required:['text'],additionalProperties:false}
+    inputSchema:{type:'object',properties:{text:{type:'string'},filename:{type:'string'},profile:{type:'string',enum:['default','vloora','public-service','slop']}},required:['text'],additionalProperties:false}
   },
   {
     name:'review_page_structure',
@@ -55,7 +55,7 @@ const toolSpecs = [
   {
     name:'audit_content',
     description:'Preflight multiple supplied documents and flag exact duplicated paragraphs across them. Read-only and local.',
-    inputSchema:{type:'object',properties:{documents:{type:'array',items:{type:'object',properties:{filename:{type:'string'},content:{type:'string'}},required:['filename','content']}},profile:{type:'string',enum:['default','vloora','public-service']}},required:['documents'],additionalProperties:false}
+    inputSchema:{type:'object',properties:{documents:{type:'array',items:{type:'object',properties:{filename:{type:'string'},content:{type:'string'}},required:['filename','content']}},profile:{type:'string',enum:['default','vloora','public-service','slop']}},required:['documents'],additionalProperties:false}
   },
   {
     name:'get_applicable_standards',

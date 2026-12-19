@@ -1,0 +1,24 @@
+{
+  "profile": "slop",
+  "standards": ["ai-writing", "ai-slop-patterns"],
+  "includeExtensions": [".md", ".mdx", ".html", ".htm", ".txt", ".json", ".ts", ".svelte"],
+  "exclude": ["node_modules", ".git", "dist", "build", "coverage", ".next", ".agents", ".claude", "skills", "test"],
+  "rules": {
+    "STYLE-01": true,
+    "STYLE-02": true,
+    "STYLE-03": true,
+    "STYLE-04": true,
+    "STYLE-05": false,
+    "STYLE-06": true,
+    "STYLE-07": true,
+    "SLOP-01": true,
+    "SLOP-02": true,
+    "SLOP-03": true,
+    "SLOP-04": true,
+    "SLOP-05": true,
+    "SLOP-06": true,
+    "SLOP-07": true,
+    "SLOP-08": true,
+    "SLOP-09": true
+  }
+}

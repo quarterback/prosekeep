@@ -29,7 +29,7 @@ npx prosekeep@0.3.0 compare original.md revised.md
 
 The versioned npm commands require `prosekeep@0.3.0` to be published. Check availability with `npm view prosekeep@0.3.0 version`. If the release is not available, run `node bin/prosekeep.mjs` in a repository checkout.
 
-`init` creates `.editorial.json` and an editable `EDITORIAL.md`. Nothing overwrites an existing policy file. Choose `--profile default`, `--profile vloora`, or `--profile public-service`; a project can select a different combination of standards and enable or disable individual mechanical rules. The adopter controls its own voice, page roles, terminology and substantive decisions. An organization's applicable legal obligations remain separate.
+`init` creates `.editorial.json` and an editable `EDITORIAL.md`. Nothing overwrites an existing policy file. Choose `--profile default`, `--profile vloora`, `--profile public-service` or `--profile slop`; a project can select a different combination of standards and enable or disable individual mechanical rules. The adopter controls its own voice, page roles, terminology and substantive decisions. An organization's applicable legal obligations remain separate.
 
 ## What the full suite contains
 
@@ -57,7 +57,7 @@ A passing check does not prove that text is accurate, accessible, original, comp
 ## CLI commands
 
 ```text
-prosekeep init [--profile default|vloora|public-service]
+prosekeep init [--profile default|vloora|public-service|slop]
 prosekeep check [paths...] [--profile NAME] [--changed --base REF] [--json]
 prosekeep audit [paths...] [--profile NAME] [--json]
 prosekeep compare ORIGINAL REVISED [--json]
@@ -68,6 +68,8 @@ prosekeep skill [--out DIR]
 ```
 
 `check` uses original STYLE-01 through STYLE-07 rules: stock AI vocabulary, staged introductions, formulaic contrasts, prose dashes (numeric ranges excluded), month-first date convention, vague link labels and generic section headings. The `default` and `public-service` profiles leave dash style and US month-first dates disabled unless selected by the project; the Vloora profile enables them. The human or agent reviewer may override other suggestions where the writing requires it.
+
+The `slop` profile adds SLOP-01 through SLOP-09, which flag register patterns: hype labels, empty outcome verdicts, vague authority, outcome editorializing, superlative filler, generation-spanning praise, future-guessing, stock transitions and unanchored time claims. These rules are off in every other profile unless a project turns them on. The [AI slop patterns](skills/prosekeep/references/standards/ai-slop-patterns.md) reference explains each one; flagged strings often hide a wrong fact, so check them against the underlying data before rewording.
 
 `audit` checks document outlines and reports exact normalized duplicate paragraphs across source files. `outline` checks heading gaps and repetitions, multiple H1 tags and HTML image tags missing alt attributes. These checks do not certify accessibility. `compare` flags additions or removals of URL tokens, numbers or numeric citations; it cannot know whether a changed fact is correct or detect every factual rewrite. `standards` reads the bundled reference files locally. `review` with a file produces a structured preflight; without one it prints the complete review protocol.
 

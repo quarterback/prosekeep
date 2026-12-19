@@ -13,8 +13,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const opts=configAt(root,'vloora');
 const run=(args,cwd=root)=>spawnSync(process.execPath,[path.join(root,'bin/prosekeep.mjs'),...args],{cwd,encoding:'utf8'});
 
-test('seven sourced reference modules are present, readable and include original URLs',()=>{
- assert.equal(standardsList().length,7);
+test('eight sourced reference modules are present, readable and include original URLs',()=>{
+ assert.equal(standardsList().length,8);
  for(const [id,entry] of Object.entries(STANDARDS)) {
   const item=loadStandards([id])[0];assert.match(item.guidance,/https:\/\//);assert.ok(item.guidance.length>500);assert.equal(item.source,entry.source);
  }

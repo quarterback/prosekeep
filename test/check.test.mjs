@@ -35,3 +35,22 @@ test('git diff maps added lines',()=>{
  assert.deepEqual([...changedLines('HEAD~1',dir).get('a.md')],[2]);}
  finally {fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+const slop = { rules: Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`SLOP-0${i + 1}`, true])) };
+const slopIssues = (text) => issues(text, 'notes.md', slop);
+test('slop rules stay off unless a profile turns them on', () => assert.deepEqual(issues('Flagg is expected to revitalize the franchise.'), []));
+test('SLOP-01 hype label', () => assert.ok(slopIssues('He was the most anticipated Duke prospect in years.').includes('SLOP-01')));
+test('SLOP-02 empty outcome verdict', () => assert.ok(slopIssues('Flagg should revitalize the franchise.').includes('SLOP-02')));
+test('SLOP-03 vague authority', () => assert.ok(slopIssues('The draft is widely seen as the best of the decade.').includes('SLOP-03')));
+test('SLOP-04 outcome editorializing', () => assert.ok(slopIssues('Detroit finished empty-handed despite 14.0% odds.').includes('SLOP-04')));
+test('SLOP-05 superlative filler', () => assert.ok(slopIssues('Wall became one of the fastest point guards.').includes('SLOP-05')));
+test('SLOP-06 generation praise', () => assert.ok(slopIssues('The best big man of his generation.').includes('SLOP-06')));
+test('SLOP-07 future guessing', () => assert.ok(slopIssues('Flagg is expected to start.').includes('SLOP-07')));
+test('SLOP-08 stock transition', () => assert.ok(slopIssues('Houston won the lottery, an early sign that odds do not decide it.').includes('SLOP-08')));
+test('SLOP-09 unanchored time claim', () => assert.ok(slopIssues('One of the deepest drafts in recent memory.').includes('SLOP-09')));
+test('slop profile turns every slop rule on', () => {
+  const profile = JSON.parse(fs.readFileSync(new URL('../profiles/slop.json', import.meta.url), 'utf8'));
+  for (let i = 1; i <= 9; i++) assert.equal(profile.rules[`SLOP-0${i}`], true);
+  assert.ok(profile.standards.includes('ai-slop-patterns'));
+});
+test('plain factual draft notes pass the slop rules', () => assert.deepEqual(slopIssues('Seattle picked second and took Kevin Durant.'), []));

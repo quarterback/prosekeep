@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — December 2026
+
+### Added
+
+- SLOP-01 through SLOP-09: line rules for hype labels, empty outcome verdicts, vague authority, outcome editorializing, superlative filler, generation-spanning praise, future-guessing, stock transitions and unanchored time claims. They are opt-in; a profile turns each one on.
+- The `slop` profile, which turns all nine on and covers `.ts`, `.svelte` and `.json` files alongside prose formats.
+- The `ai-slop-patterns` reference module, with before and after examples taken from shipped strings.
+
 ## 0.3.0 — October 2026
 
 Prosekeep expands the 0.2.0 Agent Skill, command-line checker and local MCP server into a reusable, author-controlled editorial suite.

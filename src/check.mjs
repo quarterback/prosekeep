@@ -8,8 +8,20 @@ const RULES = [
   ['STYLE-02', 'Start with the point, without a staged introduction', /\b(?:let'?s dive in|in this essay|in this article|the broader issue is straightforward|the key takeaway is|it'?s important to note|at its core|in today'?s rapidly evolving)\b/i],
   ['STYLE-03', 'Check formulaic negative contrast', /\bnot\s+(?:just|only|merely)\b[^.!?]{0,100}\bbut\b|\bit'?s not\b[^.!?]{0,90}\bit'?s\b/i],
   ['STYLE-04', 'Use prose punctuation rather than dashes', /\u2014|(?<!\d)\u2013|\u2013(?!\d)/],
-  ['STYLE-05', 'Use month-first dates in prose', /\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i]
+  ['STYLE-05', 'Use month-first dates in prose', /\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i],
+  // Register patterns: hype, vague authority, editorializing and future-guessing.
+  // Opt-in: a profile turns each one on (the slop profile turns on all of them).
+  ['SLOP-01', 'Remove hype label', /\b(?:most\s+(?:anticipated|hyped|celebrated)|generational|can'?t-miss|once-in-a-(?:generation|lifetime))\b/i],
+  ['SLOP-02', 'Remove empty outcome verdict', /\b(?:revitaliz\w+|vindicat\w+|launched a dynasty|saved the franchise|burst onto the scene|worthy cornerstone|the pick that)\b/i],
+  ['SLOP-03', 'Name the authority or cut the claim', /\b(?:widely|arguably|is considered|regarded as)\b[^.!?]{0,60}\b(?:best|greatest|most|elite)\b/i],
+  ['SLOP-04', 'Remove outcome editorializing', /\b(?:empty-handed|stunned the|walked away|beating long odds|shocking upset|jumped .{0,20}to stun)\b/i],
+  ['SLOP-05', 'Cut the superlative or state the ranking', /\bone of the (?:most|best|fastest|biggest|greatest|worst)\b/i],
+  ['SLOP-06', 'Cut generation-spanning praise', /\bof (?:his|her|their) generation\b/i],
+  ['SLOP-07', 'State what happened, not what is expected', /\b(?:is expected to|is poised to|is set to)\b/i],
+  ['SLOP-08', 'Remove stock transition', /\b(?:it'?s worth noting|an early sign|the culmination of|at the end of the day|it hardly mattered)\b/i],
+  ['SLOP-09', 'Anchor the time claim or cut it', /\bin recent (?:memory|years)\b/i]
 ];
+const OPT_IN = new Set(RULES.filter(([id]) => id.startsWith('SLOP-')).map(([id]) => id));
 const GENERIC_HEADING = /^(?:overview|introduction|background|summary|scope|why it matters|the bottom line|key takeaways|final thoughts|in conclusion|the result)$/i;
 const VAGUE_MD_LINK = /\[(?:here|click here|learn more)\]\s*\(/i;
 const VAGUE_HTML_LINK = /<a\b[^>]*>\s*(?:here|click here|learn more)\s*<\/a>/i;
@@ -48,7 +60,7 @@ export function lintSource(file, source, options = {}) {
     visible = [...attrs, visible].join(' ').trim();
     if (!visible) continue;
     for (const [id, message, pattern] of RULES) {
-      if (enabled[id]===false) continue;
+      if (enabled[id]===false || (OPT_IN.has(id) && enabled[id]!==true)) continue;
       const m = pattern.exec(visible);
       if (m) results.push({file, line:lineNo, rule:id, message, match:m[0]});
     }

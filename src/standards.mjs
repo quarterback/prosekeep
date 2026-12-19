@@ -9,6 +9,7 @@ export const STANDARDS = Object.freeze({
   'accessible-content': {title:'Accessible web content', file:'accessible-content.md', source:'https://designsystem.digital.gov/design-principles/', scope:'accessibility guidance and test prompts'},
   'source-evidence': {title:'Evidence, citation and factual fidelity', file:'source-evidence.md', source:'https://guides.18f.org/content-guide/', scope:'Prosekeep editorial method'},
   'ai-writing': {title:'AI-generated prose review', file:'ai-writing.md', source:'https://github.com/blader/humanizer', scope:'Prosekeep adapted review criteria; humanizer is a separate upstream skill'},
+  'ai-slop-patterns': {title:'AI slop patterns: register-level review', file:'ai-slop-patterns.md', source:'https://github.com/quarterback/prosekeep', scope:'Prosekeep editorial method; companion to ai-writing'},
   'publishing': {title:'Content model and publishing checks', file:'publishing.md', source:'https://www.gsa.gov/reference/gsa-web-style-guide/content-standards', scope:'Prosekeep editorial method'}
 });
 const BASE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/prosekeep/references/standards');

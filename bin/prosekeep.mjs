@@ -10,7 +10,7 @@ const pkg=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
 const cmd=args.shift()??'help';
 const usage=`prosekeep 0.3.0
-  prosekeep init [--profile default|vloora|public-service]
+  prosekeep init [--profile default|vloora|public-service|slop]
   prosekeep check [paths...] [--profile NAME] [--changed --base REF] [--json]
   prosekeep audit [paths...] [--profile NAME] [--json]
   prosekeep compare ORIGINAL REVISED [--json]

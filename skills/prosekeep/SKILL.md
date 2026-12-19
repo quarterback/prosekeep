@@ -16,7 +16,7 @@ Keep the author in charge of the argument. Make the document useful to its reade
 
 1. Read the user's most recent instruction, then the project's `EDITORIAL.md`, `POSITIONING.md`, `AGENTS.md`, style manual, source documents, examples of the author's writing, and release instructions where available. The latest author decision overrides earlier editorial preferences. Do not use the editor's strategic judgment to rewrite the owner's position.
 2. Determine the page type, audience, reader task and source-of-truth file. Use [document roles](references/document-roles.md) and [content models](references/content-model.md) as examples, not immutable rules.
-3. Read [standards and precedence](references/standards.md). Consult relevant reference modules in `references/standards/`: `18f-content.md`, `federal-plain-language.md`, `gsa-content.md`, `accessible-content.md`, `source-evidence.md`, `ai-writing.md`, and `publishing.md`. Apply local house conventions where public references differ. Do not claim 18F, GSA or WCAG compliance on the basis of this skill.
+3. Read [standards and precedence](references/standards.md). Consult relevant reference modules in `references/standards/`: `18f-content.md`, `federal-plain-language.md`, `gsa-content.md`, `accessible-content.md`, `source-evidence.md`, `ai-writing.md`, `ai-slop-patterns.md`, and `publishing.md`. Apply local house conventions where public references differ. Do not claim 18F, GSA or WCAG compliance on the basis of this skill.
 
 ## Review in five passes
 
