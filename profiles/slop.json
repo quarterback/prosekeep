@@ -1,6 +1,6 @@
 {
   "profile": "slop",
-  "standards": ["ai-writing", "ai-slop-patterns"],
+  "standards": ["18f-content", "federal-plain-language", "accessible-content", "ai-writing", "ai-slop-patterns"],
   "includeExtensions": [".md", ".mdx", ".html", ".htm", ".txt", ".json", ".ts", ".svelte"],
   "exclude": ["node_modules", ".git", "dist", "build", "coverage", ".next", ".agents", ".claude", "skills", "test"],
   "rules": {

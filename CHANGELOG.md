@@ -5,7 +5,7 @@
 ### Added
 
 - SLOP-01 through SLOP-09: line rules for hype labels, empty outcome verdicts, vague authority, outcome editorializing, superlative filler, generation-spanning praise, future-guessing, stock transitions and unanchored time claims. They are opt-in; a profile turns each one on.
-- The `slop` profile, which turns all nine on and covers `.ts`, `.svelte` and `.json` files alongside prose formats.
+- The `slop` profile, which keeps the 18F content, federal plain language, accessible content and AI writing standards, turns all nine on, and covers `.ts`, `.svelte` and `.json` files alongside prose formats.
 - The `ai-slop-patterns` reference module, with before and after examples taken from shipped strings.
 
 ## 0.3.0 — October 2026

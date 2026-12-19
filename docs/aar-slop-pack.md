@@ -13,6 +13,10 @@ Add the slop pack (rules, profile and reference module) to Prosekeep.
 - The `slop` profile in the CLI usage text and the MCP tool schemas; README, skill and changelog entries; version 0.4.0.
 - A test for each rule, for the profile, and for the rules staying off elsewhere (61 tests pass).
 
+## Revision
+
+The slop profile now carries the 18F content, federal plain language and accessible content standards as well as AI writing and AI slop patterns. Register rules alone passed strings that still failed plain language review.
+
 ## Judgment calls
 
 - The SLOP rules are opt-in. The existing rules run unless a profile turns them off; the SLOP rules run only when a profile turns them on, so the `default`, `vloora` and `public-service` profiles behave as before.

@@ -52,5 +52,6 @@ test('slop profile turns every slop rule on', () => {
   const profile = JSON.parse(fs.readFileSync(new URL('../profiles/slop.json', import.meta.url), 'utf8'));
   for (let i = 1; i <= 9; i++) assert.equal(profile.rules[`SLOP-0${i}`], true);
   assert.ok(profile.standards.includes('ai-slop-patterns'));
+  for (const id of ['18f-content', 'federal-plain-language', 'accessible-content', 'ai-writing']) assert.ok(profile.standards.includes(id));
 });
 test('plain factual draft notes pass the slop rules', () => assert.deepEqual(slopIssues('Seattle picked second and took Kevin Durant.'), []));
